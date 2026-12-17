@@ -1,0 +1,18 @@
+[package]
+name = "wormx-juniper-example-mssql"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+wormx = { workspace = true, features = ["mssql", "macros", "runtime-tokio"] }
+wormx-juniper = { path = "../../wormx-juniper" }
+juniper = { workspace = true }
+sqlx = { workspace = true, features = ["runtime-tokio", "macros", "migrate"] }
+sqlx-core = { workspace = true }
+sqlx-mssql-rs = { workspace = true }
+tokio = { workspace = true, features = ["net"] }
+axum = "0.8"

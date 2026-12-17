@@ -1,0 +1,18 @@
+[package]
+name = "wormx-juniper-sqlite-fixture"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+wormx = { workspace = true, features = ["sqlite", "macros", "runtime-tokio"] }
+wormx-juniper = { path = "../../wormx-juniper" }
+juniper = { workspace = true }
+sqlx = { workspace = true, features = ["sqlite", "runtime-tokio"] }
+tokio = { workspace = true }
+
+[build-dependencies]
+rusqlite = { workspace = true }

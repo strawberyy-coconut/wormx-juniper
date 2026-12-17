@@ -1,0 +1,17 @@
+[package]
+name = "wormx-juniper"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Automatic GraphQL entities for wormx and Juniper."
+
+[dependencies]
+wormx-core = { workspace = true }
+wormx-juniper-macros = { path = "../wormx-juniper-macros", version = "0.1.0" }
+sqlx-core = { workspace = true }
+juniper = { workspace = true }
+
+[dev-dependencies]
+tokio = { workspace = true }
