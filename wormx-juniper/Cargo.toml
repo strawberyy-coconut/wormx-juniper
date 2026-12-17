@@ -6,12 +6,12 @@ rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
 description = "Automatic GraphQL entities for wormx and Juniper."
+readme = "README.md"
+keywords = ["graphql", "juniper", "wormx", "sqlx", "orm"]
+categories = ["database", "web-programming"]
 
 [dependencies]
 wormx-core = { workspace = true }
 wormx-juniper-macros = { path = "../wormx-juniper-macros", version = "0.1.0" }
 sqlx-core = { workspace = true }
 juniper = { workspace = true }
-
-[dev-dependencies]
-tokio = { workspace = true }

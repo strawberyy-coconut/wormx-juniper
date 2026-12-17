@@ -138,3 +138,8 @@ explicit next step.
 - `examples/mssql` is a complete SQL Server example with SQLx migrations, a committed `.wormx/`
   cache, GraphQL queries/mutations, and MSSQL-specific capability-gated update/delete limits.
   Run it with `cargo run -p wormx-juniper-example-mssql` (see the example README).
+
+## License
+
+Licensed under either of [Apache License, Version 2.0](LICENSE-APACHE) or
+[MIT license](LICENSE-MIT) at your option.

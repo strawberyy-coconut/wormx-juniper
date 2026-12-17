@@ -28,12 +28,15 @@ jobs:
       - name: Verify tag matches workspace version
         run: |
           set -euo pipefail
-          version="$(cargo metadata --no-deps --format-version 1 | jq -r '.packages[] | select(.name == "wormx") | .version')"
+          version="$(cargo metadata --no-deps --format-version 1 | jq -r '.packages[] | select(.name == "wormx-juniper") | .version')"
           expected="v${version}"
           if [[ "${GITHUB_REF_NAME}" != "${expected}" ]]; then
             echo "::error::Tag ${GITHUB_REF_NAME} does not match workspace version ${expected}"
             exit 1
           fi
+
+      - name: Test workspace
+        run: cargo test --workspace --locked
 
       - name: Publish crates
         env:
@@ -41,16 +44,8 @@ jobs:
         run: |
           set -euo pipefail
           crates=(
-            wormx-core
-            wormx-macros-core
-            wormx-drivers-postgres
-            wormx-drivers-sqlite
-            wormx-drivers-mysql
-            wormx-drivers-mssql
-            wormx-drivers
-            wormx-macros
-            wormx-cli
-            wormx
+            wormx-juniper-macros
+            wormx-juniper
           )
 
           for i in "${!crates[@]}"; do
