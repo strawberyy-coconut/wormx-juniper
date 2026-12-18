@@ -12,6 +12,9 @@ pub(crate) fn expand_filter(
 ) -> syn::Result<TokenStream2> {
     let filter_fields = columns
         .iter()
+        // Columns outside the built-in scalar set (dates, decimals, ...) are
+        // exposed on the GraphQL object but have no generated filter input.
+        .filter(|col| !matches!(col.map.kind, ScalarKind::Other))
         .map(|col| {
             let field_ident = &col.ident;
             let ty = filter_input_type(&col.ty)?;
@@ -197,6 +200,48 @@ fn filter_check_tokens(entity: &Ident, col: &Column) -> TokenStream2 {
             }
         },
         ScalarKind::Other => TokenStream2::new(),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use syn::{Ident, Type, parse_str};
+
+    use crate::model::map_type;
+
+    use super::*;
+
+    fn column(name: &str, rust_type: &str) -> Column {
+        let ty: Type = parse_str(rust_type).expect("valid Rust type");
+        Column {
+            ident: Ident::new(name, proc_macro2::Span::call_site()),
+            map: map_type(&ty),
+            ty,
+            primary_key: false,
+            has_default: false,
+            identity: false,
+            generated: false,
+        }
+    }
+
+    #[test]
+    fn skips_filter_fields_for_unsupported_scalar_types() {
+        let columns = [
+            column("id", "i64"),
+            column("created_at", "::chrono::NaiveDate"),
+            column("amount", "::rust_decimal::Decimal"),
+        ];
+        let tokens = expand_filter(
+            &Ident::new("Widget", proc_macro2::Span::call_site()),
+            &Ident::new("WidgetFilter", proc_macro2::Span::call_site()),
+            &columns,
+        )
+        .expect("unsupported column types should not fail filter expansion")
+        .to_string();
+
+        assert!(tokens.contains("pub id"));
+        assert!(!tokens.contains("created_at"), "{tokens}");
+        assert!(!tokens.contains("amount"), "{tokens}");
     }
 }
 

@@ -2874,7 +2874,7 @@ dependencies = [
 
 [[package]]
 name = "wormx-juniper"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "juniper",
  "sqlx-core",
@@ -2884,7 +2884,7 @@ dependencies = [
 
 [[package]]
 name = "wormx-juniper-example-mssql"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "axum",
  "juniper",
@@ -2898,7 +2898,7 @@ dependencies = [
 
 [[package]]
 name = "wormx-juniper-macros"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -2907,7 +2907,7 @@ dependencies = [
 
 [[package]]
 name = "wormx-juniper-sqlite-fixture"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "juniper",
  "rusqlite",

@@ -12,6 +12,6 @@ categories = ["database", "web-programming"]
 
 [dependencies]
 wormx-core = { workspace = true }
-wormx-juniper-macros = { path = "../wormx-juniper-macros", version = "0.1.0" }
+wormx-juniper-macros = { path = "../wormx-juniper-macros", version = "0.1.1" }
 sqlx-core = { workspace = true }
 juniper = { workspace = true }
